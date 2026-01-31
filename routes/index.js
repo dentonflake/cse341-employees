@@ -2,18 +2,15 @@ const passport = require('passport');
 
 const router = require('express').Router();
 
-router.use('/', require('./swagger'));
-router.use('/employees', require('./employees'));
-router.use('/trainings', require('./trainings'));
+router.use('/bookings', require('./bookings'));
+router.use('/vehicles', require('./vehicles'));
+router.use('/services', require('./services'));
 
 router.get('/login', passport.authenticate('github'), (req, res) => {});
 
-router.get('/logout', (req, res, next) => {
-  req.logout((err) => {
-    if (err) return next(err);
-    res.redirect('/');
-  });
-});
-
+router.get('/logout', (req, res, next) =>  req.logout((err) => {
+  if (err) return next(err);
+  res.redirect('/');
+}));
 
 module.exports = router;
